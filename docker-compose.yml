@@ -1,0 +1,21 @@
+services:
+  backend:
+    build: ./chatapp25-backend
+    container_name: chat-backend
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./chatapp25-backend/data:/app/data
+    environment:
+      - NODE_ENV=production
+
+  frontend:
+    build:
+      context: ./chatapp25-frontend
+      args:
+        VITE_API_URL: http://backend:5000
+    container_name: chat-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
